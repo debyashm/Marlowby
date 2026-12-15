@@ -1,0 +1,84 @@
+/* Interaction states shared by the printed pages and the landing scene. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
+  outline: 3px solid #154ec0;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff9e9;
+}
+:where(input,textarea,select,legend,[tabindex],a,button,summary) { scroll-margin-block: 6rem 2rem; }
+dialog :where(a,button,summary) { scroll-margin-block: 4rem 1rem; }
+html.reading-postcard,html:has(.city-unpack[open]) { overflow: hidden; }
+.journey dialog { max-height: 90dvh; overscroll-behavior: contain; }
+#inspect .cta { margin: 20px auto 0; width: fit-content; }
+.journey .menu,.journey #motion,.journey #board button { min-width:44px; min-height:44px; }
+.journey .utilities a { display:grid; place-items:center; min-width:32px; min-height:44px; }
+.journey .controls a { min-width:44px; min-height:44px; }
+.journey .post .link { text-transform:none; font-size:1rem; letter-spacing:0; }
+.journey footer small { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; letter-spacing:.04em; }
+.journey footer small a { text-decoration:underline; }
+.edition .story-links { display:grid; justify-items:start; gap:.9rem; margin-top:1.25rem; border-top:1px dashed #102f4e60; padding-top:1rem; }
+.edition .story-links a:not(.btn), .city-card__body li a { color:#103e94; text-decoration:underline; text-underline-offset:3px; }
+.edition .story-links .btn { max-width:100%; white-space:normal; text-align:center; }
+.edition .field-guide,.edition .note-preview,.edition .demo-note {
+  color:#102f4e; background:#fffcf1; padding:1rem; margin:1rem 0;
+  border:1px dashed #937954; border-radius:10px;
+}
+.edition .field-guide { padding:0 1rem; }
+.field-guide summary { font-weight:750; cursor:pointer; padding:.8rem 0; line-height:1.4; }
+.edition .field-guide p { margin:0 0 1rem; color:inherit; font-size:1rem; }
+.edition .cost-check { display:flex; align-items:center; gap:1rem; background:#ffefce; padding:1.25rem; border-radius:16px; margin-bottom:1.4rem; flex-wrap:wrap; }
+.cost-check label { font-weight:750; }
+.cost-check select { width:auto; min-height:44px; background-color:#fffdf7; color:#102f4e; font:inherit; border:1px solid #526274; border-radius:8px; padding:.5rem .8rem; }
+.cost-check output { flex:1 1 15rem; }
+.note-preview,.review-list li span,.confirm,.summary { overflow-wrap:anywhere; min-width:0; }
+.note-preview p { white-space:pre-wrap; margin:.5rem 0; }
+.edition [data-sum="savings"]:not(:empty) { font-weight:700; color:#105741; margin:1rem 0 .5rem; }
+.edition .orbit-close { width:44px;height:44px; }
+@media(max-width:600px){
+  .cost-check>* { flex-basis:100%; }
+  .cost-check select { width:100%; }
+  .journey #board { gap:4px; }
+  .journey #board i { font-size:min(5.6vw,calc((88vw - 120px) / 11)); }
+  .edition input,.edition select,.edition textarea { font-size:1rem; }
+}
+@media(prefers-reduced-motion:reduce){
+  html { scroll-behavior:auto!important; }
+  *,*::before,*::after { transition:none!important; animation:none!important; }
+}
+body.edition-404 { --tint:#b8e2ff; }
+body.edition-about { --tint:#f9dbc6; }
+body.edition-accessibility { --tint:#d3ebfd; }
+body.edition-account { --tint:#daeaff; }
+body.edition-build { --tint:#ffe4a0; }
+g.tree-1 { --d:3.2s; }
+g.tree-2 { --d:3.4s; }
+g.tree-3 { --d:3.9s; }
+g.tree-4 { --d:3.3s; }
+g.tree-5 { --d:3.3s; }
+g.tree-6 { --d:3.4s; }
+g.tree-7 { --d:2.9s; }
+body.edition-cities { --tint:#c6e7fb; }
+body.edition-credits { --tint:#d3ebfd; }
+body.edition-makers { --tint:#ffdcc0; }
+body.edition-plans { --tint:#ffe293; }
+body.edition-search { --tint:#d4eee6; }
+body.edition-subscribe { --tint:#ffe5ab; }
+g.ribbon-1 { --time:.16s;--start:0s; }
+g.ribbon-2 { --time:.44s;--start:.16s; }
+g.ribbon-3 { --time:.29s;--start:.58s; }
+g.ribbon-4 { --time:.21s;--start:.87s; }
+.art-definitions { position:absolute; }
+[data-category="Sweets"] .shop-card { --awning:#F28F6B; }
+[data-category="Drinks"] .shop-card { --awning:#1673C8; }
+[data-category="Pantry"] .shop-card { --awning:#3DBE6A; }
+[data-category="Home"] .shop-card { --awning:#FFC93C; }
+[data-category="Art & goods"] .shop-card { --awning:#B98AD9; }
+.journey nav.open,.edition .primary-nav.is-open { max-height:calc(100dvh - 80px); overflow-y:auto; overscroll-behavior:contain; }
+.journey nav.open a { display:flex; align-items:center; min-height:44px; }
+.journey nav.open { gap:2px; }
+.journey .goods-label p { color:#314c60; }
+.edition .maker-meta .tag+.tag:before { color:#64543e; }
+.edition .city-unpack { overscroll-behavior:contain; }
+.edition .city-unpack .return-cities { display:block; margin:12px auto 0; min-height:44px; border:0; background:transparent; color:#103e94; font:inherit; font-weight:700; cursor:pointer; text-decoration:underline; }
+.edition .city-unpack .city-card__body li { padding-block:3px; }
+.edition .field-guide[open] summary { border-bottom:1px dashed #937954; margin-bottom:12px; }
+.edition .field-guide summary:focus-visible { outline-offset:0; }
