@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" role="img" aria-labelledby="hero-t hero-d">
+<title id="hero-t">An open Marlowby box</title><desc id="hero-d">An open cardboard box filled with local goods: a coffee bag, a jar of preserves, a rolled print and a candle, with a route line leading from the box to a map pin.</desc>
+<defs><clipPath id="hero-clip"><circle cx="292" cy="268" r="236"/></clipPath></defs>
+<g clip-path="url(#hero-clip)"><rect x="40" y="20" width="510" height="500" fill="#CFEAFF"/><rect x="40" y="250" width="510" height="120" fill="#E3F2FF" opacity=".7"/><g class="h-sun"><circle cx="150" cy="128" r="56" fill="#FFE08A" opacity=".55"/><circle cx="150" cy="128" r="36" fill="#FFC93C"/></g><g class="h-cloud" fill="#fff"><ellipse cx="400" cy="96" rx="44" ry="16"/><ellipse cx="380" cy="86" rx="24" ry="18"/><ellipse cx="418" cy="84" rx="20" ry="15"/><ellipse cx="236" cy="214" rx="34" ry="12"/><ellipse cx="222" cy="206" rx="18" ry="13"/></g><path d="M60 330v-22h16v-14h12v36h10v-48h18v48h8v-30h14v30h12v-58l10-8 10 8v58h12v-26h16v26h10v-40h20v40h12v-22h14v22h16v-34h10v-12h8v46h18v-26h14v26h12v-50h20v50h10v-18h16v18h20v-30h12v30h40v20H60z" fill="#A9CFEF"/><path d="M40 362c70-34 150-36 230-10s160 30 280-6v180H40z" fill="#9ADB9E"/><path d="M40 420c90-30 190-26 280 0s150 14 230-6v130H40z" fill="#6CC27A"/></g>
+<path class="hero-route" d="M440 140 C 470 110, 448 70, 480 52 S 510 60, 516 72" fill="none" stroke="#1673C8" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 16"/>
+<g transform="translate(492 6)"><path d="M28 74S6 50 6 30a22 22 0 0 1 44 0c0 20-22 44-22 44z" fill="#1673C8"/><circle cx="28" cy="29" r="9" fill="#FFFFFF"/></g>
+<polygon points="300.0,180.0 161.4,260.0 135.4,182.0 274.0,102.0" fill="#F0C894" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="300.0,180.0 473.2,280.0 497.2,202.0 324.0,102.0" fill="#E9BC84" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="300.0,180.0 473.2,280.0 334.6,360.0 161.4,260.0" fill="#7A4E26" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(0 -16)">
+<g transform="rotate(-14 236 190)"><rect x="214" y="62" width="44" height="290" rx="6" fill="#FFFFFF" stroke="#0E2A47" stroke-width="3"/><rect x="214" y="96" width="44" height="14" fill="#FFC93C"/><ellipse cx="236" cy="62" rx="22" ry="8" fill="#EEF7FF" stroke="#0E2A47" stroke-width="3"/><ellipse cx="236" cy="62" rx="7" ry="2.6" fill="#0E2A47"/></g>
+<g><path d="M282 112 h84 l8 270 h-100z" fill="#1673C8" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/><path d="M282 112 l8 -16 h68 l8 16z" fill="#0F5CA3" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/><rect x="294" y="150" width="60" height="62" rx="4" fill="#FFFFFF"/><text x="324" y="174" text-anchor="middle" font-family="Overpass Variable, Overpass, sans-serif" font-weight="800" font-size="13" fill="#0E2A47">CHICORY</text><text x="324" y="192" text-anchor="middle" font-family="Overpass Variable, Overpass, sans-serif" font-weight="700" font-size="10" fill="#1673C8">NO. 001</text><circle cx="324" cy="203" r="3" fill="#FFC93C"/></g>
+<g><rect x="382" y="168" width="70" height="190" rx="14" fill="#FFC93C" stroke="#0E2A47" stroke-width="3"/><rect x="378" y="150" width="78" height="24" rx="5" fill="#0E2A47"/><rect x="392" y="200" width="50" height="40" rx="4" fill="#FFFFFF"/><path d="M402 222 q15 -14 30 0" fill="none" stroke="#1673C8" stroke-width="3" stroke-linecap="round"/><rect x="390" y="182" width="10" height="70" rx="5" fill="#FFFFFF" opacity=".35"/></g>
+<g><rect x="196" y="232" width="74" height="110" rx="8" fill="#D6EAFF" stroke="#0E2A47" stroke-width="3"/><rect x="196" y="232" width="74" height="12" rx="6" fill="#AFC1B7" stroke="#0E2A47" stroke-width="3"/><rect x="214" y="254" width="38" height="16" rx="3" fill="#0E2A47"/></g>
+</g>
+<polygon points="161.4,260.0 334.6,360.0 334.6,480.0 161.4,380.0" fill="#C98B4E" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="334.6,360.0 473.2,280.0 473.2,400.0 334.6,480.0" fill="#E2AE72" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="161.4,260.0 334.6,360.0 334.6,394.0 161.4,294.0" fill="#D49A5C" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="334.6,360.0 473.2,280.0 473.2,314.0 334.6,394.0" fill="#EDBE86" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="353.7,397.0 436.8,349.0 436.8,399.0 353.7,447.0" fill="#FFFFFF" stroke="#0E2A47" stroke-width="3" stroke-linejoin="round"/>
+<line x1="364.1" y1="406.0" x2="410.9" y2="379.0" stroke="#FFC93C" stroke-width="4" stroke-linecap="round"/>
+<line x1="364.1" y1="418.0" x2="429.6" y2="380.2" stroke="#0E2A47" stroke-width="3" stroke-linecap="round"/>
+<line x1="364.1" y1="430.0" x2="395.3" y2="412.0" stroke="#0E2A47" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#FFC93C" stroke-width="4" stroke-linecap="round"><path d="M512 236v16M504 244h16"/></g>
+</svg>
