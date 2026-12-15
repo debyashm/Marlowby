@@ -23,6 +23,8 @@ function startJourney($,all,reduced){
    for(const hz of [370,466]){let osc=ctx.createOscillator();osc.frequency.value=hz;osc.connect(gain);osc.start();osc.stop(ctx.currentTime+.31)}
    setTimeout(()=>ctx.close(),600)
  })
+ const trees=[...parts.greens.children]
+ const visible=(el,on)=>attr(el,'display',on?'inline':'none')
  const wheels=[...parts.van.querySelectorAll(':scope > g')]
  const bar=$('.progress'),head=$('header'),caption=$('.headline'),end=$('.end')
  $('#final').innerHTML=svg(g(0,30,.94,carton()),'-380 -240 760 500')
@@ -65,12 +67,19 @@ function startJourney($,all,reduced){
    if(y>landing+1&&shown)return
    shown=y>=landing-1
    const trip=clamp((p-.026)/.466),d=trip*2478,drop=ramp(p,.48,.542),focus=ramp(p,.545,.67),open=ramp(p,.68,.805),pop=ramp(p,.779,.875),jump=ramp(p,.845,.98)
-   caption.style.opacity=1-ramp(handoff,.01,.45)
+   caption.style.opacity=reduced?1:1-ramp(handoff,.01,.45)
    bar.style.transform='scaleX('+p+')'
    screen.style.setProperty('--cream',focus);next.style.opacity=1-ramp(p,.69,.78);next.style.visibility=p>.78?'hidden':'visible'
    if(next.dataset.open!==String(p>=.64)){next.dataset.open=String(p>=.64);next.textContent=p<.64?'Unbox now ↓':'See the items ↓'}
    opacity('neighborhood',1-focus)
+   visible(parts.neighborhood,focus<1)
+   visible(parts.parcel,drop>0)
+   visible(parts.golden,focus>0)
+   visible(parts.town,pop>0&&jump<1)
+   visible(parts.confetti,open>0&&open<1)
    if(focus<1){
+     const limit=width/(2*scale)+200
+     trees.forEach((tree,i)=>visible(tree,Math.abs(-1440+i*500-d*1.29)<limit))
      tx('weather',-d*.02,37);tx('blocks',-d*.25,0);tx('street',-d,0);tx('marks',-d%104,0)
      tx('greens',-d*1.29,0)
      opacity('evening',.23*ramp(p,.33,.53))
@@ -79,6 +88,8 @@ function startJourney($,all,reduced){
      wheels.forEach((w,i)=>attr(w,'transform','translate('+(i?99:-88)+' -19) rotate('+(d*1.9+vx)+')'))
      for(let i=0;i<6;i++){
        const q=clamp((trip*6-i)/.92),s=Math.sin(q*Math.PI)
+       visible(parts['pick'+i],q>0&&q<1)
+       if(q===0||q===1)continue
        tx('pick'+i,(i*413-d+270*q)*(1-q)+q*(vx-52),98+102*q-148*s,.93*s,320*q)
      }
    }
@@ -121,7 +132,7 @@ function startJourney($,all,reduced){
    raf=0
    if(dirty)measure()
    if(running){
-     if(previous)elapsed+=Math.min(48,now-previous)
+     if(previous)elapsed+=now-previous
      previous=now
      const t=clamp(elapsed/ms)
      const target=autoEnd===1?landing:distance*.671
@@ -140,11 +151,11 @@ function startJourney($,all,reduced){
  function queue(){if(!raf)raf=requestAnimationFrame(tick)}
  function stop(){if(running){running=false;previous=0;controls()}}
  function play(to=1){
-   if(reduced){reduced=false;document.body.classList.remove('reduced');dirty=true}
+   if(reduced){reduced=false;shown=false;document.body.classList.remove('reduced');dirty=true}
    if(dirty)measure()
    if(scrollY>=landing-2)window.scrollTo(0,0)
    from=scrollY;elapsed=0;previous=0;autoEnd=to
-   ms=to===1?Math.max(1250,14600*(1-from/distance)+2700):1080
+   ms=to===1?Math.max(500,7050*(1-from/distance)+1350):820
    running=true;controls();queue()
  }
  toggle.onclick=()=>running?stop():play()
@@ -152,8 +163,17 @@ function startJourney($,all,reduced){
  for(const name of ['wheel','touchstart','pointerdown','keydown']){
    addEventListener(name,e=>{if(e.target.closest?.('#motion,#next,#van')||name==='keydown'&&['Shift','Control','Alt','Meta'].includes(e.key))return;stop()},{passive:true})
  }
- addEventListener('scroll',queue,{passive:true})
+ addEventListener('scroll',()=>{if(!running)queue()},{passive:true})
  addEventListener('resize',()=>{dirty=true;queue()})
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event=>{
+   if(!event.matches)return
+   stop()
+   reduced=true
+   shown=false
+   dirty=true
+   document.body.classList.add('reduced')
+   queue()
+ })
  document.addEventListener('visibilitychange',()=>previous=0)
  new ResizeObserver(()=>{dirty=true;queue()}).observe(document.querySelector('main'))
  document.fonts.ready.then(()=>{dirty=true;queue()})

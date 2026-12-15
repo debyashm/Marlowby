@@ -9,12 +9,12 @@ try{reduced=reduced||localStorage.getItem('mb-still')==='1'}catch{}
 const notes=['Dark roast and chicory root belong together. Try this one with warm milk.','Our pecan pralines are poured in small batches in copper pots.','A little Creole seasoning goes a long way in a pot of Sunday gumbo.','A splash of Louisiana heat for red beans and rice.','A little of that sweet olive scent from the courtyards of New Orleans.','A piece of the city to frame long after the last cup of coffee.']
 const plans=[['Monthly',39,1,'monthly'],['Every 3 months',36,3,'quarterly'],['Annual',32,12,'annual']]
 document.body.insertAdjacentHTML('beforeend',`
-<a class="skip-link" href="#inside">Skip to products</a><header>${logo}<nav><a href="#inside">Inside the box</a><a href="build.html">Build your box</a><a href="cities.html">Cities</a><a href="makers.html">Makers</a><a href="plans.html">Plans</a><a href="about.html">About</a><a class="mobile-only" href="search.html">Search</a><a class="mobile-only" href="account.html">Account</a></nav><div class="utilities"><a aria-label="Search" href="search.html"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a aria-label="Account" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/></svg></a></div><a class="cta" href="subscribe.html">Reserve a box <b>↗</b></a><button class="menu" type="button" aria-label="Menu" aria-expanded="false">☰</button></header>
+<a class="skip-link" href="#inside">Skip to products</a><header>${logo}<nav id="home-nav" aria-label="Main"><a href="#inside">Inside the box</a><a href="build.html">Build your box</a><a href="cities.html">Cities</a><a href="makers.html">Makers</a><a href="plans.html">Plans</a><a href="about.html">About</a><a class="mobile-only" href="search.html">Search</a><a class="mobile-only" href="account.html">Account</a></nav><div class="utilities"><a aria-label="Search" href="search.html"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a aria-label="Account" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/></svg></a></div><a class="cta" href="subscribe.html">Reserve a box <b>↗</b></a><button class="menu" type="button" aria-label="Menu" aria-controls="home-nav" aria-expanded="false">☰</button></header>
 <main>
 <section id="story"><div class="screen"><div id="stage" aria-hidden="true"></div>
 <div class="headline"><h1>A whole city. <em>In one box.</em></h1><p id="sub">A monthly box of local goods from a different U.S. city.</p></div>
 <div class="controls"><button id="motion" aria-label="Pause animation"></button><button id="next">Unbox now ↓</button><a href="#inside">Skip to items ↓</a></div><div class="progress"></div></div></section>
-<section id="inside" class="pad">
+<section id="inside" tabindex="-1" class="pad">
 <h2>Made in <em>New Orleans.</em></h2><p>Six local goods, a printed guide and stories from the people behind each product.</p>
 <div class="items">${goods.map((v,i)=>`<button data-i="${i}" style="--bg:${['#c9e6fe','#ffcfbd','#ceedcd','#ffdc83','#ebd4fa','#bceae5'][i]}"><span class="serial">Nº 00${i+1} <b>＋</b></span>${svg(g(0,0,1,product(i),i%2?8:-9),'-130 -119 260 238')}<div class="goods-label"><strong>${v}</strong><p>${makers[i]}</p></div></button>`).join('')}</div>
 <div class="enclosure"><div id="bonus" data-peel="A little extra from New Orleans" data-peel-style="note"><h3>A walk through jazz history</h3><p>Your box includes a recorded neighborhood walk with a local guide and a New Orleans brass band playlist.</p></div></div></section>
@@ -22,19 +22,45 @@ document.body.insertAdjacentHTML('beforeend',`
 <section id="route" class="pad"><h2>Where to <em>next?</em></h2><div id="board"><button aria-label="Previous city">←</button><div></div><button aria-label="Next city">→</button></div><div class="post" data-flaps="Box No. 002"><div class="stamp" aria-hidden="true"></div><div><small id="number"></small><h3></h3><p></p><a class="link" href="cities.html">See all cities ↗</a></div></div></section>
 <section class="pad" id="plans"><div><h2>Pick your <em>plan.</em></h2><p>A different U.S. city each month. Free U.S. shipping. Skip or cancel anytime.</p><div class="choices">${plans.map(([v,n],i)=>`<button data-plan="${i}">${v} <b>$${n} / box</b></button>`).join('')}</div></div><div class="printer"><div id="receipt"></div></div></section>
 <section class="end"><div id="final"></div><h2>From their street <em>to yours.</em></h2><a class="cta" href="subscribe.html">Reserve your first box ↗</a></section>
-</main><footer>${logo}<a href="#inside">Inside the box</a><a href="makers.html">Makers</a><a href="about.html">About</a><a href="plans.html#faq">FAQ</a><a href="account.html">Account</a><a href="accessibility.html">Accessibility</a><a href="#">Back to top ↑</a></footer>
+</main><footer>${logo}<a href="#inside">Inside the box</a><a href="makers.html">Makers</a><a href="about.html">About</a><a href="plans.html#faq">FAQ</a><a href="account.html">Account</a><a href="accessibility.html">Accessibility</a><a href="#">Back to top ↑</a><small>Created for BPA 2026–27. This website is purely fictional. <a href="credits.html">Credits</a></small></footer>
 <dialog aria-label="Product details"><button id="close" aria-label="Close">×</button><div id="inspect"></div></dialog>`)
-$('.menu').onclick=()=>$('.menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('.menu').onclick=()=>{
+ const open=$('nav').classList.toggle('open')
+ $('.menu').setAttribute('aria-expanded',open)
+ if(open)$('nav a').focus({preventScroll:true})
+}
+document.addEventListener('pointerdown',e=>{if($('nav').classList.contains('open')&&!e.target.closest('nav,.menu'))$('nav').onclick()})
+document.addEventListener('focusin',e=>{if(!e.target.closest('nav,.menu')&&$('nav').classList.contains('open'))$('nav').onclick()})
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false')}
 startJourney($,all,reduced)
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('nav').onclick()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').onclick();$('.menu').focus()}})
 let modal=$('dialog')
+function rememberHome(changes) {
+ try { history.replaceState({...history.state,...changes},'') } catch {}
+}
+modal.addEventListener('close',()=>{
+ document.documentElement.classList.remove('reading-postcard')
+ const index=history.state?.product
+ rememberHome({product:null})
+ if(Number.isInteger(index))all('[data-i]')[index]?.focus({preventScroll:true})
+})
+addEventListener('pageshow',()=>{
+ const index=history.state?.product
+ if(!modal.open&&Number.isInteger(index)){
+   const card=all('[data-i]')[index]
+   card?.scrollIntoView({block:'center',behavior:'instant'})
+   card?.click()
+ }
+})
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 all('[data-i]').forEach((b,i)=>b.onclick=()=>{
- $('#inspect').innerHTML=`<div class="turn" style="background:${b.style.getPropertyValue('--bg')}"><div class="object">${svg(product(i),'-130 -125 260 250')}<div class="reverse"><small>PACKED IN LOUISIANA</small><h3>${makers[i]}</h3>${svg(barcode(0,0),'0 0 96 23')}</div></div>${i===3?'<div class="drops">'+rep(36,j=>'<i style="left:'+(39+j%6*4)+'%;top:'+(39+Math.floor(j/6)*7)+'%"></i>')+'</div>':''}</div><button id="flip">Turn over ↻</button><h3>${goods[i]}</h3><p>${makers[i]}</p><div class="note">${notes[i]}</div><a class="link" href="makers.html">Meet the makers ↗</a>`
+ $('#inspect').innerHTML=`<div class="turn" style="background:${b.style.getPropertyValue('--bg')}"><div class="object">${svg(product(i),'-130 -125 260 250')}<div class="reverse" aria-hidden="true"><small>PACKED IN LOUISIANA</small><h3>${makers[i]}</h3>${svg(barcode(0,0),'0 0 96 23')}</div></div>${i===3?'<div class="drops">'+rep(36,j=>'<i style="left:'+(39+j%6*4)+'%;top:'+(39+Math.floor(j/6)*7)+'%"></i>')+'</div>':''}</div><button id="flip">Turn over ↻</button><h3>${goods[i]}</h3><p>${makers[i]}</p><div class="note">${notes[i]}</div><a class="link" href="makers.html#story-${cities[0].products[i].id}">Read their story ↗</a><a class="cta" href="${$('header .cta').getAttribute('href')}">Reserve this box ↗</a>`
+ document.documentElement.classList.add('reading-postcard')
+ rememberHome({product:i})
  modal.showModal()
- $('#flip').onclick=()=>$('.object').classList.toggle('turned')
+ modal.scrollTop=0
+ $('#flip').onclick=()=>$('#flip').textContent=$('.object').classList.toggle('turned')?'Show front ↻':'Turn over ↻'
  $('.turn').onpointermove=e=>{let b=e.currentTarget.getBoundingClientRect();if(!reduced)e.currentTarget.style.setProperty('--tilt',(e.clientX-b.left-b.width/2)*.08+'deg');if(e.target.matches('.drops i'))e.target.style.opacity=0}
  $('.turn').onclick=()=>$('#flip').click()
 })
@@ -90,51 +116,120 @@ tray.onclick=()=>{
  velocity=count?120:-95
  if(!frameId)frameId=requestAnimationFrame(settle)
 }
-let cityIndex=1
+const still=()=>reduced||matchMedia('(prefers-reduced-motion: reduce)').matches
+const board=$('#board div')
+board.setAttribute('role','status')
+let cityIndex=cities.findIndex(city=>city.id===history.state?.previewCity),boardReady=false
+if(cityIndex<0)cityIndex=1
+function flipBoard(name){
+ const before=board.dataset.name||'',word=name.toUpperCase()
+ board.dataset.name=word
+ board.innerHTML='<span class="city-name">'+name+'</span>'
+ Array.from(word,(letter,i)=>{
+   const tile=document.createElement('i')
+   tile.setAttribute('aria-hidden','true')
+   board.append(tile)
+   const face=(side,char)=>'<span class="'+side+'"><b>'+char+'</b></span>'
+   const rest=()=>tile.innerHTML=face('upper',letter)+face('lower',letter)
+   if(still()||!boardReady){rest();return}
+   const code=letter.charCodeAt(0)
+   const sequence=[before[i]||' ',String.fromCharCode(65+(code+9)%26),String.fromCharCode(65+(code+15)%26),letter]
+   function step(j){
+     if(!tile.isConnected)return
+     if(j===sequence.length||still()){rest();return}
+     const a=sequence[j-1],b=sequence[j]
+     tile.innerHTML=face('upper',b)+face('lower',a)+face('upper closing',a)+face('lower opening',b)
+     tile.lastChild.onanimationend=()=>step(j+1)
+     tile.lastChild.onanimationcancel=rest
+   }
+   tile.innerHTML=face('upper',sequence[0])+face('lower',sequence[0])
+   setTimeout(()=>step(1),i*39)
+ })
+}
+const boardObserver=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return
+ boardObserver.disconnect()
+ boardReady=true
+ board.dataset.name=''
+ flipBoard(cities[cityIndex].name)
+})
+boardObserver.observe(board)
 function route(dir=0){
- cityIndex=(cityIndex+dir+7)%7
+ cityIndex=(cityIndex+dir+cities.length)%cities.length
  let c=cities[cityIndex]
- $('#board div').innerHTML=Array.from(c.name.toUpperCase(),(l,i)=>'<i style="animation-delay:'+i*35+'ms">'+(l===' '?'&nbsp;':l)+'</i>').join('')
+ if(dir)rememberHome({previewCity:c.id})
+ $('.post').dataset.flaps='Box No. '+c.no
+ flipBoard(c.name)
  $('.stamp').innerHTML=svg(rect(-110,-118,220,236,['#ffc284','#8dd3c8','#aad7ff','#ffb1bd'][cityIndex%4])+sun(42,-65,.51)+g(-65,66,.48,shop(cityIndex,221))+g(0,64,.37,trolley(),0,'class="tram"')+rect(-110,78,220,40,navy)+txt(0,105,c.name.toUpperCase(),21,milk)+g(-79,-76,.75,oval(0,0,50,50,'none').replace('/>',' stroke="#ad321b" stroke-width="4"/>')+txt(0,8,c.st,28,'#ad321b'),-17,'class="mark"'),'-125 -125 250 255')
  if(dir)document.dispatchEvent(new CustomEvent('marlowby:city',{detail:'Box No. '+c.no}))
+ $('.post .link').href='cities.html#box-'+c.id
+ $('.post .link').textContent='Explore '+c.name+' ↗'
  $('#number').textContent='BOX Nº '+c.no+'   /   '+c.st
  $('.post h3').textContent=c.theme;$('.post p').textContent=c.items.join(' · ')
 }
 route();all('#board button').forEach((b,i)=>b.onclick=()=>route(i?1:-1))
 let selected=-1, cutting=false
-const receipt=$('#receipt')
+const receipt=$('#receipt'),printer=$('.printer')
+let feedFrame=0
+function feed(){
+ feedFrame=0
+ if(cutting)return
+ const slip=receipt.firstElementChild
+ const travel=Math.min(innerHeight*.46,340)
+ const fraction=still()||receipt.matches(':focus-within')?1:
+   Math.max(0,Math.min(1,(innerHeight-printer.getBoundingClientRect().top-12)/travel))
+ slip.style.transform='translateY('+((fraction-1)*101)+'%)'
+}
+function queueFeed(){if(!feedFrame)feedFrame=requestAnimationFrame(feed)}
+const feedObserver=new IntersectionObserver(([entry])=>{
+ if(entry.isIntersecting)addEventListener('scroll',queueFeed,{passive:true})
+ else removeEventListener('scroll',queueFeed)
+ queueFeed()
+},{rootMargin:'600px 0px'})
+feedObserver.observe(printer)
+addEventListener('resize',queueFeed)
+receipt.addEventListener('focusin',feed)
+receipt.addEventListener('focusout',queueFeed)
 receipt.setAttribute('aria-live','polite')
 function plan(i){
  if(i===selected)return
  const first=selected<0
  selected=i
+ if(!first)rememberHome({homePlan:plans[i][3]})
+ if(history.state?.homePlan)$('header .cta').href='subscribe.html?plan='+plans[i][3]
  all('[data-plan]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  $('.end .cta').href='subscribe.html?plan='+plans[i][3]
  if(cutting)return
- if(first||reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){printReceipt();return}
+ if(first||still()){printReceipt();return}
  cutting=true
  const old=receipt.firstElementChild
  old.inert=true
- const bin=document.createElement('section')
- bin.className='cuttings';bin.setAttribute('aria-hidden','true')
- for(let j=0;j<14;j++){
-   const strip=old.cloneNode(true)
-   strip.style.clipPath='inset(0 '+((13-j)*100/14)+'% 0 '+(j*100/14)+'%)'
-   strip.style.setProperty('--delay',((j*37)%97)+'ms')
-   strip.style.setProperty('--turn',(j-6.5)*1.24+'deg')
-   strip.style.setProperty('--fall',((j-6.5)*6)+'px')
-   strip.style.transformOrigin=((j+.5)*100/14)+'% 0'
+ const bin=document.createElement('div')
+ bin.className='cuttings'
+ bin.setAttribute('aria-hidden','true')
+ for(let j=0;j<18;j++){
+   const strip=document.createElement('i')
+   strip.style.setProperty('--delay',75+(j*37)%100+'ms')
+   strip.style.setProperty('--turn',(j-8.5)*1.6+'deg')
+   strip.style.setProperty('--length',48+(j*29)%32+'px')
    bin.append(strip)
  }
- receipt.append(bin)
- receipt.classList.add('shredding')
- setTimeout(()=>{receipt.classList.remove('shredding');cutting=false;printReceipt()},790)
+ printer.append(bin)
+ old.animate([{transform:getComputedStyle(old).transform},{transform:'translateY(-102%)'}],
+   {duration:530,easing:'cubic-bezier(.42,0,.75,1)',fill:'forwards'}).onfinish=()=>{
+     cutting=false
+     printReceipt()
+     if(!still())receipt.firstElementChild.animate([{transform:'translateY(-101%)'},{}],
+       {duration:460,easing:'ease-out'})
+   }
+ setTimeout(()=>bin.remove(),850)
 }
 function printReceipt(){
  const i=selected
  const [name,price,n,key]=plans[i]
  $('#receipt').innerHTML=`<div class="slip" data-stock="${key}"><strong>Marlowby</strong><p>RESERVATION · ${name}</p><hr><p>${n} × $${price} <b>$${n*price}</b></p><p>U.S. shipping <b>FREE</b></p><hr><p>Due today <b>$0</b></p><p>$${n*price} at launch, then ${['monthly','every 3 months','yearly'][i]}.</p>${svg(barcode(0,0),'0 0 96 23')}<a class="cta" href="subscribe.html?plan=${key}">Reserve my box ↗</a></div>`
+ feed()
  $('.end .cta').href='subscribe.html?plan='+key
 }
-plan(0);all('[data-plan]').forEach((b,i)=>b.onclick=()=>plan(i))
+plan(Math.max(0,plans.findIndex(plan=>plan[3]===history.state?.homePlan)));all('[data-plan]').forEach((b,i)=>b.onclick=()=>plan(i))
 })()

@@ -67,14 +67,27 @@ p{font-size:17px;line-height:1.55}
 .scale span{color:var(--ink);background:var(--paper)}
 #board{display:flex;align-items:center;justify-content:center;gap:20px;margin:42px auto}
 #board button,#close{font-size:24px;border:1px solid;border-radius:50%;height:47px;width:47px}
-#board i{display:inline-block;font:800 clamp(26px,5vw,69px)/1.35 Inter;width:1em;background:linear-gradient(var(--ink) 49%,#50687c 49% 51%,#0c263f 51%);color:var(--paper);border-radius:6px;margin:1px;animation:flap .42s backwards}
+footer small{width:100%;padding-bottom:20px;text-align:center;font-size:13px}
+#board>div{display:flex;min-width:0}
+#board button{flex:none}
+.city-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#board i{display:block;position:relative;font:800 clamp(26px,5vw,69px)/1.35 Inter;width:1em;height:1.35em;color:var(--paper);margin:1px;perspective:4em;background:#50687c;border-radius:.08em}
+#board i span{position:absolute;left:0;width:100%;height:calc(50% - .6px);overflow:hidden;backface-visibility:hidden}
+#board i b{position:absolute;left:0;width:100%;font:inherit;text-align:center}
+#board .upper{top:0;transform-origin:bottom;background:var(--ink);border-radius:.08em .08em 0 0}
+#board .lower{bottom:0;transform-origin:top;background:#0c263f;border-radius:0 0 .08em .08em}
+.upper b{top:0}.lower b{bottom:0}
+#board .closing{animation:closeLeaf 80ms ease-in both}
+#board .opening{animation:openLeaf 92ms 80ms ease-out both}
+@keyframes closeLeaf{to{transform:rotateX(-90deg);filter:brightness(.55)}}
+@keyframes openLeaf{from{transform:rotateX(90deg);filter:brightness(.65)}}
 .post{max-width:920px;margin:64px auto 0;justify-content:center}
 .stamp{width:235px;flex-shrink:0;background:white;transform:rotate(-7deg);box-shadow:0 6px 22px #6b471a21;border:6px dotted var(--paper)}
 .tram{animation:tram 6s ease-in-out infinite alternate}
 .mark{transform-origin:-79px -76px;animation:stamp .38s}
 @keyframes stamp{from{opacity:0;scale:2.1}}
 @keyframes tram{from{translate:-30px}to{translate:54px}}
-@keyframes flap{from{transform:rotateX(-90deg)}}
+
 .link{display:inline-block;border-bottom:1px solid;padding-bottom:4px;margin-top:22px}
 #plans{background:#ffdf85}
 .choices{margin-top:30px;display:grid;gap:10px}
@@ -151,10 +164,10 @@ header{height:48px}.logo{font-size:23px}header .cta{padding:6px 12px}.headline,.
 header{gap:2.2vw}
 header nav{margin-left:auto}
 .journey main{position:relative}
-.journey #story{height:410svh}
+.journey #story{height:345svh}
 .screen{background:linear-gradient(#a4dbff,#e1f6fe 56%,#fff1d0)}
 .screen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 48%,#fffcf1,#f1dcc1);opacity:var(--cream,0)}
-.journey #stage{background:transparent}
+.journey #stage{background:transparent;contain:paint}
 .journey .screen:after{mix-blend-mode:normal;opacity:.17}
 .journey #stage:after{display:none}
 .journey .headline h1{font-size:min(7.8vw,10.8svh)}
@@ -163,7 +176,7 @@ header nav{margin-left:auto}
 #flight svg{position:absolute;top:0;left:0;width:260px;height:238px;will-change:transform}
 .items:not(.landed) svg{opacity:0}
 .items:not(.landed) button:hover svg{transform:none}
-#trailing{position:absolute;top:410svh;bottom:0;width:6%;z-index:1;pointer-events:none;overflow:hidden}
+#trailing{position:absolute;top:345svh;bottom:0;width:6%;z-index:1;pointer-events:none;overflow:hidden}
 #trailing svg{height:100%;width:100%}
 #trailing path{stroke-dasharray:1;stroke-dashoffset:1}
 #inside{scroll-margin-top:78px;padding-top:58px}
@@ -177,12 +190,12 @@ header nav{margin-left:auto}
 @media(max-width:1100px){
  .utilities{display:none}.journey header nav{margin:auto}.journey header .cta{padding:11px 15px;gap:8px}.journey .logo{font-size:26px}
 }
-@media(max-width:940px){
+@media(max-width:1100px){
  .journey header{height:68px}.journey header .cta{margin-left:auto}.journey .menu{display:block;font-size:21px}.journey nav{display:none;position:absolute;top:64px;left:3%;width:94%;background:var(--paper);border-radius:12px;padding:24px;box-shadow:0 8px 36px #142a4433}.journey nav.open{display:grid;gap:15px}.mobile-only{display:block}
 }
 @media(max-aspect-ratio:94/100){
  .journey .headline h1{font-size:min(12vw,7.4svh)}.journey .headline{top:12%}
- .journey #stage{background:transparent}.journey #stage svg{overflow:visible}
+ .journey #stage{background:transparent;contain:paint}.journey #stage svg{overflow:visible}
 }
 @media(max-width:550px){
  .journey .logo{font-size:22px}.journey header .cta{font-size:11px;padding:11px 12px}.journey .cta b{font-size:14px}
@@ -193,6 +206,8 @@ h1 em,h2 em{margin-left:.065em}
 .journey header.solid{background:#fff9e9}
 .journey .headline h1{letter-spacing:-.068em}
 #inside>.items{margin-top:32px}
+/* The reflected sticker extends past the page even where its face is transparent. */
+#inside{overflow-x:clip}
 #inside>p{max-width:690px}
 .items>button{min-width:0}
 @media(max-height:790px) and (min-width:900px){#inside{padding-top:24px}#inside h2{font-size:62px}.items svg{height:178px}}
