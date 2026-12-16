@@ -19,7 +19,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <h2>Made in <em>New Orleans.</em></h2><p>Six local goods, a printed guide and stories from the people behind each product.</p>
 <div class="items">${goods.map((v,i)=>`<button data-i="${i}" style="--bg:${['#c9e6fe','#ffcfbd','#ceedcd','#ffdc83','#ebd4fa','#bceae5'][i]}"><span class="serial">Nº 00${i+1} <b>＋</b></span>${svg(g(0,0,1,product(i),i%2?8:-9),'-130 -119 260 238')}<div class="goods-label"><strong>${v}</strong><p>${makers[i]}</p></div></button>`).join('')}</div>
 <div class="enclosure"><div id="bonus" data-peel="A little extra from New Orleans" data-peel-style="note"><h3>A walk through jazz history</h3><p>Your box includes a recorded neighborhood walk with a local guide and a New Orleans brass band playlist.</p></div></div></section>
-<section class="packing" id="how"><div><h2>Ready to <em>pack?</em></h2><p>Choose a plan. Each month we pick a city and send its local goods to your door. Try packing the first box with our drones.</p><a class="cta" href="build.html">Build your box ↗</a></div><button class="scale" aria-label="Add another product to the scale"><div id="scaleArt"></div><span>＋ &nbsp; Add an item</span></button></section>
+<section class="packing" id="how" style="overflow:clip"><div><h2>Ready to <em>pack?</em></h2><p>Choose a plan. Each month we pick a city and send its local goods to your door. Try packing the first box with our drones.</p><a class="cta" href="build.html">Build your box ↗</a></div><button class="scale" aria-label="Add another product to the scale"><div id="scaleArt"></div><span>＋ &nbsp; Add an item</span></button></section>
 <section id="route" class="pad"><h2>Where to <em>next?</em></h2><div id="board"><button aria-label="Previous city">←</button><div></div><button aria-label="Next city">→</button></div><div class="post" data-flaps="Box No. 002"><div class="stamp" aria-hidden="true"></div><div><small id="number"></small><h3></h3><p></p><a class="link" href="cities.html">See all cities ↗</a></div></div></section>
 <section class="pad" id="plans"><div><h2>Pick your <em>plan.</em></h2><p>A different U.S. city each month. Free U.S. shipping. Skip by the 25th for next month.</p><div class="choices">${plans.map(([v,n],i)=>`<button data-plan="${i}"><span>${planNames[i]}<small>${v}</small></span> <b>$${n} / box</b></button>`).join('')}</div><a class="cost-link" href="plans.html#receipts">See the box value and costs ↗</a></div><div class="printer"><div id="receipt"></div></div></section>
 <section class="end"><div id="final"></div><h2>From their street <em>to yours.</em></h2><a class="cta" href="subscribe.html">Reserve your first box ↗</a></section>
@@ -65,7 +65,7 @@ all('[data-i]').forEach((b,i)=>b.onclick=()=>{
  $('.turn').onpointermove=e=>{let b=e.currentTarget.getBoundingClientRect();if(!reduced)e.currentTarget.style.setProperty('--tilt',(e.clientX-b.left-b.width/2)*.08+'deg');if(e.target.matches('.drops i'))e.target.style.opacity=0}
  $('.turn').onclick=()=>$('#flip').click()
 })
-let count=0, compression=0,velocity=0,frameId=0,previous=0
+let count=0, compression=0,frameId=0
 const tray=$('.scale'),baseY=153
 $('#scaleArt').innerHTML=svg(
  oval(0,218,174,20,'#102f4e55')+
@@ -76,7 +76,7 @@ $('#scaleArt').innerHTML=svg(
  rect(-85,155,170,45,navy,8)+
  rep(2,i=>g(i?118:-118,178,1,oval(0,0,8,8,navy)+oval(0,0,5,5,'#b9cfdb')+line('M-3 0H3',navy,2),i?28:-20))+
  '<g id="readout"></g><g id="platter">'+rect(-84,16,168,14,navy,5)+rect(-190,0,380,24,navy,9)+rect(-190,-5,380,10,'#fff0c8',5)+
- '<g id="cargo"></g></g>','-220 -166 440 420','aria-hidden="true"')
+ '<g id="cargo"></g></g><g id="spill" pointer-events="none"></g>','-220 -166 440 420','aria-hidden="true" style="overflow:visible"')
 const coil=$('#coil'),platter=$('#platter')
 function drawSpring(){
  const top=26+compression,pitch=(baseY-top)/6
@@ -89,19 +89,24 @@ function drawSpring(){
  coil.innerHTML=line(back,navy,10)+line(back,'#de8821',6)+line(front,navy,10)+line(front,gold,7)+g(0,-1,1,line(front,'#fff0aa',1.7))
  platter.setAttribute('transform','translate(0 '+compression+')')
 }
-function settle(t){
- const dt=previous?Math.min(.032,(t-previous)/1000):1/60
- previous=t
- const target=count*12
- // Damped spring with substeps so the response stays stable at low frame rates.
- for(let n=0;n<4;n++){
-  velocity+=((target-compression)*340-velocity*18)*dt/4
-  compression+=velocity*dt/4
+function settle(){
+ cancelAnimationFrame(frameId)
+ const start=performance.now(),target=count*12,offset=compression-target
+ // Exact damped spring response, independent of the display frame rate.
+ const damping=9,omega=Math.sqrt(340-damping*damping)
+ const impulse=((count?120:-95)+damping*offset)/omega
+ function tick(now){
+   const t=Math.max(0,(now-start)/1000)
+   if(still()||t>=.85){
+     compression=target
+     frameId=0
+   }else{
+     compression=target+Math.exp(-damping*t)*(offset*Math.cos(omega*t)+impulse*Math.sin(omega*t))
+     frameId=requestAnimationFrame(tick)
+   }
+   drawSpring()
  }
- if(Math.abs(target-compression)<.075&&Math.abs(velocity)<1.2){
-   compression=target;velocity=previous=frameId=0
- }else frameId=requestAnimationFrame(settle)
- drawSpring()
+ tick(start)
 }
 function scale(){
  tray.setAttribute('aria-label',count===6?'All six products packed. Reset the scale':count+' of six products. Add '+goods[count])
@@ -110,12 +115,44 @@ function scale(){
  const x=[-97,0,105,-146,-52,69],bottom=[-5,-5,-5,1,1,1],h=[80,58,63,88,63,83]
  $('#cargo').innerHTML=rep(count,i=>g(x[i],bottom[i]-h[i]*(i<3?.86:.64),i<3?.86:.64,product(i),[0,0,0,-6,0,6][i]))
 }
+// Move the actual artwork out of the spring's coordinate system on release.
+// Keep each product's original tilt and size inside its moving group.
+function spillProducts(){
+ const spill=$('#spill'),start=performance.now(),height=compression
+ const gravity=1550
+ // Snapshot the live collection before reparenting its children.
+ const bodies=Array.from($('#cargo').children).map((item,i)=>{
+   const body=document.createElementNS('http://www.w3.org/2000/svg','g')
+   const {e:x,f:y}=item.transform.baseVal.getItem(0).matrix
+   const side=x<0?-1:1
+   body.append(item)
+   spill.append(body)
+   // The back row clears the sides. The front row tumbles over the near lip.
+   const vx=[-245,315,270,-135,-68,96][i]
+   const lift=[510,610,455,320,395,355][i]
+   const spin=side*[225,285,245,335,195,305][i]
+   return {body,x,y,vx,lift,spin}
+ })
+ function fall(now){
+   const t=Math.max(0,(now-start)/1000)
+   if(still()||t>=1.25){
+     bodies.forEach(({body})=>body.remove())
+     return
+   }
+   for(const {body,x,y,vx,lift,spin} of bodies){
+     const dy=height-lift*t+0.5*gravity*t*t
+     body.setAttribute('transform',`translate(${vx*t} ${dy}) rotate(${spin*t} ${x} ${y})`)
+     body.style.opacity=Math.min(1,Math.max(0,(345-y-dy)/100))
+   }
+   requestAnimationFrame(fall)
+ }
+ fall(start)
+}
 scale();drawSpring()
 tray.onclick=()=>{
+ if(count===6&&!still())spillProducts()
  count=(count+1)%7;scale()
- if(reduced||matchMedia('(prefers-reduced-motion: reduce)').matches){compression=count*12;cancelAnimationFrame(frameId);frameId=velocity=previous=0;drawSpring();return}
- velocity=count?120:-95
- if(!frameId)frameId=requestAnimationFrame(settle)
+ settle()
 }
 const still=()=>reduced||matchMedia('(prefers-reduced-motion: reduce)').matches
 const board=$('#board div')
