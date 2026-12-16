@@ -82,3 +82,48 @@ g.ribbon-4 { --time:.21s;--start:.87s; }
 .edition .city-unpack .city-card__body li { padding-block:3px; }
 .edition .field-guide[open] summary { border-bottom:1px dashed #937954; margin-bottom:12px; }
 .edition .field-guide summary:focus-visible { outline-offset:0; }
+
+/* Membership tickets and the New Orleans itemized receipt */
+.edition .plan-name span {
+  display:block; margin-top:.25em; color:var(--ink); text-transform:none;
+  font-size:clamp(1.65rem,2.6vw,2.35rem); line-height:1.08; letter-spacing:-.055em;
+}
+.journey .choices button {align-items:center; gap:8px; text-align:left}
+.journey .choices small {display:block; margin-top:3px; font-size:.85em; font-weight:500}
+.journey .choices b {white-space:nowrap}
+.journey .cost-link {display:inline-block; padding:16px 0; font-size:1rem; text-decoration:underline; text-underline-offset:4px}
+#receipts, #sourcing {scroll-margin-top:84px}
+.box-ledger {
+  display:grid; grid-template-columns:1fr 1fr; align-items:start;
+  gap:clamp(2rem,6vw,6rem); padding:clamp(2rem,5vw,4rem) 4%; margin-bottom:1.75rem;
+}
+.edition .ledger-jump {display:inline-block;padding:14px 0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ledger-copy .ledger-label {font:700 .82rem/1.4 monospace;text-transform:uppercase;letter-spacing:.08em}
+.ledger-copy h3 {font:800 clamp(2rem,3.2vw,3rem)/1.08 "Fraunces",Georgia,serif; letter-spacing:-.06em; margin:.3em 0}
+.ledger-copy p:not(.ledger-label) {margin:1em 0;line-height:1.55}
+.ledger-copy #value-copy {font-size:clamp(1.08rem,1.5vw,1.35rem);font-weight:620}
+.ledger-copy a,.box-slip a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ledger-copy .ledger-note {font-size:.9rem}
+.box-slip {
+  position:relative; min-width:0; width:100%; max-width:30rem; justify-self:center;
+  background:#fffdf5 url(../paper.png); color:#102f4e; padding:1.8rem clamp(1rem,3vw,2.4rem) 2.4rem;
+  border-top:9px solid #102f4e; font-variant-numeric:tabular-nums; box-shadow:0 12px 25px #102f4e12;
+  clip-path:polygon(0 0,100% 0,100% 100%,98.75% calc(100% - 5px),97.5% 100%,96.25% calc(100% - 5px),95% 100%,93.75% calc(100% - 5px),92.5% 100%,91.25% calc(100% - 5px),90% 100%,88.75% calc(100% - 5px),87.5% 100%,86.25% calc(100% - 5px),85% 100%,83.75% calc(100% - 5px),82.5% 100%,81.25% calc(100% - 5px),80% 100%,78.75% calc(100% - 5px),77.5% 100%,76.25% calc(100% - 5px),75% 100%,73.75% calc(100% - 5px),72.5% 100%,71.25% calc(100% - 5px),70% 100%,68.75% calc(100% - 5px),67.5% 100%,66.25% calc(100% - 5px),65% 100%,63.75% calc(100% - 5px),62.5% 100%,61.25% calc(100% - 5px),60% 100%,58.75% calc(100% - 5px),57.5% 100%,56.25% calc(100% - 5px),55% 100%,53.75% calc(100% - 5px),52.5% 100%,51.25% calc(100% - 5px),50% 100%,48.75% calc(100% - 5px),47.5% 100%,46.25% calc(100% - 5px),45% 100%,43.75% calc(100% - 5px),42.5% 100%,41.25% calc(100% - 5px),40% 100%,38.75% calc(100% - 5px),37.5% 100%,36.25% calc(100% - 5px),35% 100%,33.75% calc(100% - 5px),32.5% 100%,31.25% calc(100% - 5px),30% 100%,28.75% calc(100% - 5px),27.5% 100%,26.25% calc(100% - 5px),25% 100%,23.75% calc(100% - 5px),22.5% 100%,21.25% calc(100% - 5px),20% 100%,18.75% calc(100% - 5px),17.5% 100%,16.25% calc(100% - 5px),15% 100%,13.75% calc(100% - 5px),12.5% 100%,11.25% calc(100% - 5px),10% 100%,8.75% calc(100% - 5px),7.5% 100%,6.25% calc(100% - 5px),5% 100%,3.75% calc(100% - 5px),2.5% 100%,1.25% calc(100% - 5px),0% 100%);
+}
+.box-slip h4 {font:850 clamp(1.45rem,3vw,2rem)/1.2 var(--font-display);letter-spacing:-.045em;margin:0}
+.box-slip h4 small {float:right; font:700 .9rem/2 monospace; letter-spacing:.1em}
+.box-slip dl {display:grid;grid-template-columns:1fr auto;gap:.48rem 1rem;margin:1rem 0;font-size:.95rem}
+.box-slip dd,.box-slip dt {margin:0}
+.box-slip dd {text-align:right;font:700 1rem/1.45 monospace}
+.box-slip summary {cursor:pointer;padding:14px 0;font-weight:750}
+.box-slip summary:hover,.box-slip a:hover {color:#144cb3}
+.box-slip details dl {margin-top:0}
+.box-slip .slip-total {display:flex;justify-content:space-between;gap:.6rem;padding:.8rem 0;margin:0;border-block:1px dashed #667787;font-weight:750}
+.box-slip .slip-total:last-child {background:#ffdc7c;padding:.55rem .75rem;border:0}
+.edition .cost-check select {max-width:100%;min-width:0}
+@media(max-width:800px){
+  .box-ledger {grid-template-columns:minmax(0,1fr);padding:1rem 0;gap:.6rem}
+  .box-slip dl {font-size:.875rem;gap:.5rem}
+  .edition .plan-option .opt-main {min-width:0}
+  .edition .plan-option .opt-title {font-size:1rem}
+}
