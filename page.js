@@ -7,6 +7,7 @@ document.body.insertAdjacentHTML('afterbegin',defs+svg('<defs id="parts"></defs>
 let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 try{reduced=reduced||localStorage.getItem('mb-still')==='1'}catch{}
 const notes=['Dark roast and chicory root belong together. Try this one with warm milk.','Our pecan pralines are poured in small batches in copper pots.','A little Creole seasoning goes a long way in a pot of Sunday gumbo.','A splash of Louisiana heat for red beans and rice.','A little of that sweet olive scent from the courtyards of New Orleans.','A piece of the city to frame long after the last cup of coffee.']
+const planNames=['Day Trip','Rail Pass','Grand Tour']
 const plans=[['Monthly',39,1,'monthly'],['Every 3 months',36,3,'quarterly'],['Annual',32,12,'annual']]
 document.body.insertAdjacentHTML('beforeend',`
 <a class="skip-link" href="#inside">Skip to products</a><header>${logo}<nav id="home-nav" aria-label="Main"><a href="#inside">Inside the box</a><a href="build.html">Build your box</a><a href="cities.html">Cities</a><a href="makers.html">Makers</a><a href="plans.html">Plans</a><a href="about.html">About</a><a class="mobile-only" href="search.html">Search</a><a class="mobile-only" href="account.html">Account</a></nav><div class="utilities"><a aria-label="Search" href="search.html"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a><a aria-label="Account" href="account.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0"/></svg></a></div><a class="cta" href="subscribe.html">Reserve a box <b>↗</b></a><button class="menu" type="button" aria-label="Menu" aria-controls="home-nav" aria-expanded="false">☰</button></header>
@@ -20,7 +21,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <div class="enclosure"><div id="bonus" data-peel="A little extra from New Orleans" data-peel-style="note"><h3>A walk through jazz history</h3><p>Your box includes a recorded neighborhood walk with a local guide and a New Orleans brass band playlist.</p></div></div></section>
 <section class="packing" id="how"><div><h2>Ready to <em>pack?</em></h2><p>Choose a plan. Each month we pick a city and send its local goods to your door. Try packing the first box with our drones.</p><a class="cta" href="build.html">Build your box ↗</a></div><button class="scale" aria-label="Add another product to the scale"><div id="scaleArt"></div><span>＋ &nbsp; Add an item</span></button></section>
 <section id="route" class="pad"><h2>Where to <em>next?</em></h2><div id="board"><button aria-label="Previous city">←</button><div></div><button aria-label="Next city">→</button></div><div class="post" data-flaps="Box No. 002"><div class="stamp" aria-hidden="true"></div><div><small id="number"></small><h3></h3><p></p><a class="link" href="cities.html">See all cities ↗</a></div></div></section>
-<section class="pad" id="plans"><div><h2>Pick your <em>plan.</em></h2><p>A different U.S. city each month. Free U.S. shipping. Skip or cancel anytime.</p><div class="choices">${plans.map(([v,n],i)=>`<button data-plan="${i}">${v} <b>$${n} / box</b></button>`).join('')}</div></div><div class="printer"><div id="receipt"></div></div></section>
+<section class="pad" id="plans"><div><h2>Pick your <em>plan.</em></h2><p>A different U.S. city each month. Free U.S. shipping. Skip by the 25th for next month.</p><div class="choices">${plans.map(([v,n],i)=>`<button data-plan="${i}"><span>${planNames[i]}<small>${v}</small></span> <b>$${n} / box</b></button>`).join('')}</div><a class="cost-link" href="plans.html#receipts">See the box value and costs ↗</a></div><div class="printer"><div id="receipt"></div></div></section>
 <section class="end"><div id="final"></div><h2>From their street <em>to yours.</em></h2><a class="cta" href="subscribe.html">Reserve your first box ↗</a></section>
 </main><footer>${logo}<a href="#inside">Inside the box</a><a href="makers.html">Makers</a><a href="about.html">About</a><a href="plans.html#faq">FAQ</a><a href="account.html">Account</a><a href="accessibility.html">Accessibility</a><a href="#">Back to top ↑</a><small>Created for BPA 2026–27. This website is purely fictional. <a href="credits.html">Credits</a></small></footer>
 <dialog aria-label="Product details"><button id="close" aria-label="Close">×</button><div id="inspect"></div></dialog>`)
@@ -55,7 +56,7 @@ addEventListener('pageshow',()=>{
 $('#close').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 all('[data-i]').forEach((b,i)=>b.onclick=()=>{
- $('#inspect').innerHTML=`<div class="turn" style="background:${b.style.getPropertyValue('--bg')}"><div class="object">${svg(product(i),'-130 -125 260 250')}<div class="reverse" aria-hidden="true"><small>PACKED IN LOUISIANA</small><h3>${makers[i]}</h3>${svg(barcode(0,0),'0 0 96 23')}</div></div>${i===3?'<div class="drops">'+rep(36,j=>'<i style="left:'+(39+j%6*4)+'%;top:'+(39+Math.floor(j/6)*7)+'%"></i>')+'</div>':''}</div><button id="flip">Turn over ↻</button><h3>${goods[i]}</h3><p>${makers[i]}</p><div class="note">${notes[i]}</div><a class="link" href="makers.html#story-${cities[0].products[i].id}">Read their story ↗</a><a class="cta" href="${$('header .cta').getAttribute('href')}">Reserve this box ↗</a>`
+ $('#inspect').innerHTML=`<div class="turn" style="background:${b.style.getPropertyValue('--bg')}"><div class="object">${svg(product(i),'-130 -125 260 250')}<div class="reverse" aria-hidden="true"><small>PACKED IN LOUISIANA</small><h3>${makers[i]}</h3>${svg(barcode(0,0),'0 0 96 23')}</div></div>${i===3?'<div class="drops">'+rep(36,j=>'<i style="left:'+(39+j%6*4)+'%;top:'+(39+Math.floor(j/6)*7)+'%"></i>')+'</div>':''}</div><button id="flip">Turn over ↻</button><h3>${goods[i]}</h3><p>${makers[i]} · $${cities[0].products[i].retail} estimated retail</p><div class="note">${notes[i]}</div><a class="link" href="makers.html#story-${cities[0].products[i].id}">Read their story ↗</a><a class="cta" href="${$('header .cta').getAttribute('href')}">Reserve this box ↗</a>`
  document.documentElement.classList.add('reading-postcard')
  rememberHome({product:i})
  modal.showModal()
@@ -198,6 +199,7 @@ function plan(i){
  if(!first)rememberHome({homePlan:plans[i][3]})
  if(history.state?.homePlan)$('header .cta').href='subscribe.html?plan='+plans[i][3]
  all('[data-plan]').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('.cost-link').href='plans.html?plan='+plans[i][3]+'#receipts'
  $('.end .cta').href='subscribe.html?plan='+plans[i][3]
  if(cutting)return
  if(first||still()){printReceipt();return}
@@ -226,8 +228,8 @@ function plan(i){
 }
 function printReceipt(){
  const i=selected
- const [name,price,n,key]=plans[i]
- $('#receipt').innerHTML=`<div class="slip" data-stock="${key}"><strong>Marlowby</strong><p>RESERVATION · ${name}</p><hr><p>${n} × $${price} <b>$${n*price}</b></p><p>U.S. shipping <b>FREE</b></p><hr><p>Due today <b>$0</b></p><p>$${n*price} at launch, then ${['monthly','every 3 months','yearly'][i]}.</p>${svg(barcode(0,0),'0 0 96 23')}<a class="cta" href="subscribe.html?plan=${key}">Reserve my box ↗</a></div>`
+ const [,price,n,key]=plans[i]
+ $('#receipt').innerHTML=`<div class="slip" data-stock="${key}"><strong>Marlowby</strong><p>RESERVATION · ${planNames[i]}</p><hr><p>${n} × $${price} <b>$${n*price}</b></p><p>U.S. shipping <b>FREE</b></p><hr><p>Due today <b>$0</b></p><p>$${n*price} at launch, then ${['monthly','every 3 months','yearly'][i]}.</p>${svg(barcode(0,0),'0 0 96 23')}<a class="cta" href="subscribe.html?plan=${key}">Reserve my box ↗</a></div>`
  feed()
  $('.end .cta').href='subscribe.html?plan='+key
 }

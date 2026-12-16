@@ -58,32 +58,32 @@
 <main id="main" tabindex="-1">
 <section class="page-hero" aria-labelledby="page-title">
  <div class="container intro"><div class="intro-copy">
- <h1 id="page-title">Pick your <em>plan.</em></h1><p class="lede">Every plan includes local goods, a city guide and a new experience each month. Pay ahead for a lower price per box.</p></div>
+ <h1 id="page-title">Pick your <em>plan.</em></h1><p class="lede">Every plan includes local goods, a city guide and a new experience each month. Pay ahead for a lower price per box.</p><p><a class="ledger-jump" href="#receipts">See what’s in the price ↓</a></p></div>
  <div class="poster" aria-hidden="true"><svg viewBox="0 0 530 360"><path d="M-2 285C132 136 226 387 396 256S588 107 722 217" fill="none" stroke="#ffbd1b" stroke-width="29"/></svg><img src="img/parcel.webp" alt=""></div></div>
 </section>
 
 <section class="section section--flush" aria-labelledby="plans-title">
   <div class="container"><h2 class="sr-only" id="plans-title">Choose a plan</h2><div class="grid grid--3"><article class="card plan-card">
 
-  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">Monthly</h3>
+  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">Monthly<span>Day Trip</span></h3>
   <p class="price">$39<small> / box</small></p>
   <p class="billed">$39 billed every month</p>
-  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Try Marlowby with no commitment</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skip a month whenever you like</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Cancel anytime</li></ul>
-  <a class="btn btn--outline btn--block" href="subscribe.html?plan=monthly">Choose Monthly<span class="sr-only"> plan</span></a>
+  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>A peel-off city stamp in every box</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skip by the 25th for next month</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Cancel anytime</li></ul>
+  <a class="btn btn--outline btn--block" href="subscribe.html?plan=monthly">Choose Day Trip<span class="sr-only"> plan</span></a>
 </article><article class="card plan-card">
 
-  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">3-Month</h3>
+  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">3-Month<span>Rail Pass</span></h3>
   <p class="price">$36<small> / box</small></p>
   <p class="billed">$108 billed every 3 months</p>
-  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Three cities, one payment</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Save $9 every 3 months</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skipped months extend your plan</li></ul>
-  <a class="btn btn--outline btn--block" href="subscribe.html?plan=quarterly">Choose 3-Month<span class="sr-only"> plan</span></a>
+  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Three illustrated tickets that form one skyline</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Save $9 every 3 months</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skipped months extend your plan</li></ul>
+  <a class="btn btn--outline btn--block" href="subscribe.html?plan=quarterly">Choose Rail Pass<span class="sr-only"> plan</span></a>
 </article><article class="card plan-card plan-card--featured">
 
-  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">12-Month</h3>
+  <div class="perforation" aria-hidden="true"></div><h3 class="plan-name">12-Month<span>Grand Tour</span></h3>
   <p class="price">$32<small> / box</small></p>
   <p class="billed">$384 billed once a year</p>
-  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Twelve cities, coast to coast</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Save $84 a year</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skipped months extend your plan</li></ul>
-  <a class="btn btn--primary btn--block" href="subscribe.html?plan=annual">Choose 12-Month<span class="sr-only"> plan</span></a>
+  <ul class="check-list"><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>A pocket journal with a spread for each city</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Save $84 a year</li><li><svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg>Skipped months extend your plan</li></ul>
+  <a class="btn btn--primary btn--block" href="subscribe.html?plan=annual">Choose Grand Tour<span class="sr-only"> plan</span></a>
 </article></div></div>
 </section>
 
@@ -100,21 +100,48 @@
   </div>
 </section>
 
-<section class="section section--tint" aria-labelledby="compare-title">
+<section class="section section--tint" id="receipts" aria-labelledby="compare-title">
   <div class="container">
     <div class="section-head"><h2 id="compare-title">Plans <span>side by side</span></h2></div>
     <div class="cost-check">
-      <label for="compare-plan">Compare a year of boxes</label>
-      <select id="compare-plan"><option value="monthly">Monthly</option><option value="quarterly">3-Month</option><option value="annual" selected>12-Month</option></select>
+      <label for="compare-plan">Choose a plan to compare</label>
+      <select id="compare-plan"><option value="monthly" selected>Day Trip · Monthly</option><option value="quarterly">Rail Pass · 3-Month</option><option value="annual">Grand Tour · 12-Month</option></select>
       <output id="annual-cost" for="compare-plan" aria-live="polite"></output>
-      <a id="compare-reserve" class="btn btn--brand btn--sm" href="subscribe.html?plan=annual">Choose this plan</a>
+      <a id="compare-reserve" class="btn btn--brand btn--sm" href="subscribe.html?plan=monthly">Choose this plan</a>
     </div>
+    <section class="box-ledger" aria-labelledby="ledger-title">
+      <div class="ledger-copy">
+        <p class="ledger-label">Box Nº 001 · New Orleans</p>
+        <h3 id="ledger-title">What’s in the price?</h3>
+        <p id="value-copy" aria-live="polite"></p>
+        <p>We pay the six shops up front at wholesale. A longer subscription reduces our share per box. The makers keep the same $20 between them.</p>
+        <a href="about.html#sourcing">How we choose and pay makers ↗</a>
+        <p class="ledger-note">Fictional estimates for this launch box. The retail estimate counts only the six goods. Your plan also covers the guide, keepsake and shipping.</p>
+      </div>
+      <div class="box-slip">
+        <h4>New Orleans <small>001</small></h4>
+        <dl id="goods-value"></dl>
+        <p class="slip-total">Retail estimate <strong id="retail-total"></strong></p>
+        <details open>
+          <summary>Where your <span id="box-cost"></span> goes</summary>
+          <dl>
+            <dt>Six local makers</dt><dd>$20</dd>
+            <dt>Packing &amp; postage</dt><dd>$7</dd>
+            <dt>Guide &amp; keepsake</dt><dd>$2</dd>
+            <dt>Community fund</dt><dd>$1</dd>
+            <dt>Operations &amp; reserve</dt><dd id="box-balance"></dd>
+          </dl>
+        </details>
+        <p class="slip-total">Savings on goods <strong id="retail-saving"></strong></p>
+      </div>
+    </section>
+    <script defer src="js/data.js"></script>
     <script defer src="js/compare.js"></script>
     <section class="table-wrap" aria-labelledby="compare-caption" tabindex="0">
       <table class="compare">
         <caption id="compare-caption">Marlowby plan comparison</caption>
         <thead><tr><th scope="col">Feature</th><th scope="col">Monthly</th><th scope="col">3-Month</th><th scope="col" class="is-featured">12-Month</th></tr></thead>
-        <tbody><tr><th scope="row">Price per box</th><td>$39</td><td>$36</td><td class="is-featured">$32</td></tr><tr><th scope="row">Billing</th><td>$39 every month</td><td>$108 every 3 months</td><td class="is-featured">$384 once a year</td></tr><tr><th scope="row">You save</th><td>None</td><td>$9 every 3 months</td><td class="is-featured">$84 a year</td></tr><tr><th scope="row">In every box</th><td>4–6 carefully curated local products, city guide, maker stories, city experience</td><td>4–6 carefully curated local products, city guide, maker stories, city experience</td><td class="is-featured">4–6 carefully curated local products, city guide, maker stories, city experience</td></tr><tr><th scope="row">Shipping</th><td>Free in the U.S.</td><td>Free in the U.S.</td><td class="is-featured">Free in the U.S.</td></tr><tr><th scope="row">Skip a month</th><td>Anytime</td><td>Anytime, plan extends</td><td class="is-featured">Anytime, plan extends</td></tr><tr><th scope="row">Cancel</th><td>Anytime</td><td>Stop renewal anytime</td><td class="is-featured">Stop renewal anytime</td></tr><tr><th scope="row">Founding-member price lock</th><td>Yes</td><td>Yes</td><td class="is-featured">Yes</td></tr></tbody>
+        <tbody><tr><th scope="row">Price per box</th><td>$39</td><td>$36</td><td class="is-featured">$32</td></tr><tr><th scope="row">Billing</th><td>$39 every month</td><td>$108 every 3 months</td><td class="is-featured">$384 once a year</td></tr><tr><th scope="row">You save</th><td>None</td><td>$9 every 3 months</td><td class="is-featured">$84 a year</td></tr><tr><th scope="row">In every box</th><td>4–6 carefully curated local products, city guide, maker stories, city experience</td><td>4–6 carefully curated local products, city guide, maker stories, city experience</td><td class="is-featured">4–6 carefully curated local products, city guide, maker stories, city experience</td></tr><tr><th scope="row">Plan exclusive</th><td>Day Trip · City stamp</td><td>Rail Pass · Three skyline tickets</td><td>Grand Tour · Travel journal</td></tr><tr><th scope="row">Shipping</th><td>Free in the U.S.</td><td>Free in the U.S.</td><td class="is-featured">Free in the U.S.</td></tr><tr><th scope="row">Skip a month</th><td>By the 25th</td><td>By the 25th, plan extends</td><td class="is-featured">By the 25th, plan extends</td></tr><tr><th scope="row">Cancel</th><td>Anytime</td><td>Stop renewal anytime</td><td class="is-featured">Stop renewal anytime</td></tr><tr><th scope="row">Founding-member price lock</th><td>Yes</td><td>Yes</td><td class="is-featured">Yes</td></tr></tbody>
       </table>
     </section>
   </div>
@@ -141,6 +168,8 @@
     </div>
     <div class="faq">
       <details id="faq-shipping-date"><summary>When does my box ship?</summary><p>Boxes ship in the first week of each month. Subscribe by the 25th to receive the following month’s box.</p></details>
+      <details id="faq-replace"><summary>What if something arrives broken or missing?</summary><p>Under our sample policy, report the item and box number within 14 days of delivery. We cover replacement shipping. If a small batch sells out, we refund the item’s share of the box price. The <a href="about.html#contact">contact form</a> is a demo and sends nothing.</p></details>
+      <details id="faq-renew"><summary>When do changes take effect?</summary><p>Request a skip or stop renewal by the 25th for the following month. After the cutoff, the packed box still ships. Prepaid boxes stay on your account until used. Gift orders end after the last delivery and never renew.</p></details>
       <details id="faq-city-reveal"><summary>Will I know the city ahead of time?</summary><p>The launch box features New Orleans. After that, the featured city is revealed on shipping day. Founding members get a preview one week earlier.</p></details>
       <details id="faq-skip"><summary>Can I skip a month or cancel?</summary><p>Monthly plans can be canceled anytime. Skipping a prepaid month extends the plan, and you can stop the next renewal. The demo account shows a sample plan only.</p></details>
       <details id="faq-dietary"><summary>What if I have allergies or dietary needs?</summary><p>The fictional product descriptions are not complete ingredient lists. This demo cannot accommodate dietary requests or guarantee allergen-free boxes.</p></details>
