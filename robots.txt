@@ -3,4 +3,4 @@ Allow: /
 Disallow: /search.html
 Disallow: /account.html
 
-Sitemap: https://www.marlowby.example/sitemap.xml
+Sitemap: https://marlowbycom.netlify.app/sitemap.xml

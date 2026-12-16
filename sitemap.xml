@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.marlowby.example/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/build.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/cities.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/makers.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/plans.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/about.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/subscribe.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/search.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/accessibility.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://www.marlowby.example/credits.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/build.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/cities.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/makers.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/plans.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/about.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/subscribe.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/accessibility.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://marlowbycom.netlify.app/credits.html</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

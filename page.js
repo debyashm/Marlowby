@@ -23,7 +23,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <section id="route" class="pad"><h2>Where to <em>next?</em></h2><div id="board"><button aria-label="Previous city">←</button><div></div><button aria-label="Next city">→</button></div><div class="post" data-flaps="Box No. 002"><div class="stamp" aria-hidden="true"></div><div><small id="number"></small><h3></h3><p></p><a class="link" href="cities.html">See all cities ↗</a></div></div></section>
 <section class="pad" id="plans"><div><h2>Pick your <em>plan.</em></h2><p>A different U.S. city each month. Free U.S. shipping. Skip by the 25th for next month.</p><div class="choices">${plans.map(([v,n],i)=>`<button data-plan="${i}"><span>${planNames[i]}<small>${v}</small></span> <b>$${n} / box</b></button>`).join('')}</div><a class="cost-link" href="plans.html#receipts">See the box value and costs ↗</a></div><div class="printer"><div id="receipt"></div></div></section>
 <section class="end"><div id="final"></div><h2>From their street <em>to yours.</em></h2><a class="cta" href="subscribe.html">Reserve your first box ↗</a></section>
-</main><footer>${logo}<a href="#inside">Inside the box</a><a href="makers.html">Makers</a><a href="about.html">About</a><a href="plans.html#faq">FAQ</a><a href="account.html">Account</a><a href="accessibility.html">Accessibility</a><a href="#">Back to top ↑</a><small>Created for BPA 2026–27. This website is purely fictional. <a href="credits.html">Credits</a></small></footer>
+</main><footer class="site-footer"><div class="footer-container"><div class="footer-grid"><div class="footer-brand"><a class="logo" href="index.html" aria-label="Marlowby home"><img src="img/logo-mark.svg" width="38" height="38" alt="">Marlowby</a><p>Explore your city, one box at a time. A monthly subscription box celebrating the small businesses of a different U.S. city.</p></div><nav aria-label="Explore"><h2 class="footer-title">Explore</h2><ul class="footer-links"><li><a href="#inside">Inside the box</a></li><li><a href="build.html">Build your box</a></li><li><a href="cities.html">Cities and boxes</a></li><li><a href="makers.html">Makers</a></li><li><a href="plans.html">Plans and pricing</a></li></ul></nav><nav aria-label="Company"><h2 class="footer-title">Company</h2><ul class="footer-links"><li><a href="about.html">About us</a></li><li><a href="about.html#mission">Our mission</a></li><li><a href="about.html#partner">Become a maker</a></li><li><a href="about.html#contact">Contact</a></li></ul></nav><nav aria-label="Help"><h2 class="footer-title">Help</h2><ul class="footer-links"><li><a href="plans.html#faq">FAQ</a></li><li><a href="plans.html#gift">Gift a box</a></li><li><a href="account.html">Your account</a></li><li><a href="search.html">Search</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></nav></div><div class="footer-bottom"><p>&copy; 2026 Marlowby. Created for BPA 2026–27. This website is purely fictional.</p><p><a href="credits.html">Credits</a> · <a href="sitemap.xml">Sitemap</a> · <a href="#story">Back to top ↑</a></p></div></div></footer>
 <dialog aria-label="Product details"><button id="close" aria-label="Close">×</button><div id="inspect"></div></dialog>`)
 $('.menu').onclick=()=>{
  const open=$('nav').classList.toggle('open')
@@ -34,7 +34,7 @@ document.addEventListener('pointerdown',e=>{if($('nav').classList.contains('open
 document.addEventListener('focusin',e=>{if(!e.target.closest('nav,.menu')&&$('nav').classList.contains('open'))$('nav').onclick()})
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false')}
 startJourney($,all,reduced)
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').onclick();$('.menu').focus()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(modal.open){e.preventDefault();modal.close();return}if($('nav').classList.contains('open')){$('nav').onclick();$('.menu').focus()}}})
 let modal=$('dialog')
 function rememberHome(changes) {
  try { history.replaceState({...history.state,...changes},'') } catch {}
@@ -61,6 +61,7 @@ all('[data-i]').forEach((b,i)=>b.onclick=()=>{
  rememberHome({product:i})
  modal.showModal()
  modal.scrollTop=0
+ $('#close').focus({preventScroll:true})
  $('#flip').onclick=()=>$('#flip').textContent=$('.object').classList.toggle('turned')?'Show front ↻':'Turn over ↻'
  $('.turn').onpointermove=e=>{let b=e.currentTarget.getBoundingClientRect();if(!reduced)e.currentTarget.style.setProperty('--tilt',(e.clientX-b.left-b.width/2)*.08+'deg');if(e.target.matches('.drops i'))e.target.style.opacity=0}
  $('.turn').onclick=()=>$('#flip').click()

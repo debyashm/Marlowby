@@ -20,7 +20,7 @@
  document.addEventListener('click',e=>{
    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
    const a=e.target.closest('a[href]')
-   if(!a||a.closest('dialog')||!a.pathname.endsWith('/subscribe.html')||a.target||a.hasAttribute('download')){clear();return}
+   if(!a||a.closest('dialog')||!/\/subscribe(\.html)?$/.test(a.pathname)||a.target||a.hasAttribute('download')){clear();return}
    if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('is-still')||document.body.classList.contains('reduced'))return
    e.preventDefault()
    if(pending?.link===a)return

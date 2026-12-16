@@ -39,11 +39,13 @@
     try { trip = JSON.parse(sessionStorage.getItem(key)) } catch {}
     forget()
     // Native link activation and storage-restricted browsers may skip the departure.
-    if(!trip && document.referrer && !location.pathname.endsWith('/subscribe.html') &&
+    if(!trip && document.referrer && !/\/subscribe(\.html)?$/.test(location.pathname) &&
        performance.getEntriesByType('navigation')[0]?.type==='navigate'){
-      const source = new URL(document.referrer)
-      if(source.origin===location.origin && source.pathname!==location.pathname)
-        trip = {to:location.href,start:Date.now()}
+      try {
+        const source = new URL(document.referrer)
+        if(source.origin===location.origin && source.pathname!==location.pathname)
+          trip = {to:location.href,start:Date.now()}
+      } catch {}
     }
     if (!trip || trip.to !== location.href || Date.now()-trip.start > 60000 || still()) return
     show(trip.start)
@@ -93,7 +95,7 @@
     const link = event.target.closest('a[href]')
     if(!(link instanceof HTMLAnchorElement) || link.hasAttribute('download') || (link.target && link.target!=='_self')) return
     if(link.origin!==location.origin || !/^(https?:|file:)$/.test(link.protocol) ||
-       !/(\/|\.html)$/.test(link.pathname) || link.pathname.endsWith('/subscribe.html') ||
+       (/\.[a-z0-9]+$/i.test(link.pathname) && !/\.html$/i.test(link.pathname)) || /\/subscribe(\.html)?$/.test(link.pathname) ||
        (link.pathname===location.pathname && link.search===location.search) || still()) return
     const trip = {to:link.href,start:Date.now()}
     try { sessionStorage.setItem(key,JSON.stringify(trip)) } catch {}
