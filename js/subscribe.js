@@ -40,7 +40,7 @@
     const total = Number(gift && d.giftTotal || d.total);
     return {
       count, total, per: total / count,
-      name: gift ? count + (count === 1 ? ' box' : ' boxes') : d.name,
+      name: gift ? count + (count === 1 ? ' box' : ' boxes') : d.name + ' · ' + d.term,
       billing: gift ? '$' + total + ' once, no renewal' : d.billed
     };
   }
@@ -59,8 +59,9 @@
     syncRibbon();
     const title = d.name;
     document.querySelectorAll('.order-plan').forEach(function(label){
-      if(label.textContent!==title){
-        label.textContent=title;
+      const sticker = giftBox.checked ? title : plan.dataset.name;
+      if(label.textContent!==sticker){
+        label.textContent=sticker;
         if(!M.isStill()&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
           label.closest('.order-sticker').animate([{opacity:0,translate:'12px -18px'},{opacity:1,translate:'0 0'}],{duration:320,easing:'ease-out'})
         }
@@ -77,7 +78,7 @@
       const price = quote(option);
       row.querySelector('.opt-title').textContent = price.name;
       row.querySelector('.opt-price').firstChild.nodeValue = '$' + price.per;
-      row.querySelector('.opt-sub').textContent = price.billing;
+      row.querySelector('.opt-sub').textContent = price.billing + (giftBox.checked ? '' : ' · ' + option.dataset.keepsake);
     });
     preview();
     setText('[data-sum="note"]', 'Example first payment of $' + d.total + ' when the New Orleans box ships.');
@@ -209,12 +210,12 @@
     var gift = giftBox.checked;
     var ref = 'MB-' + randomCode(6);
     // Signed-in demo members keep their reserved plan on their account
-    if (!gift && M.account && M.account.current()) { M.account.update({ plan: plan.dataset.name + ' plan', ref: ref }); }
+    if (!gift && M.account && M.account.current()) { M.account.update({ plan: quote(plan).name + ' plan', ref: ref }); }
 
     document.getElementById('confirm-ref').textContent = ref;
     var last = document.getElementById('last-name').value.trim();
     document.getElementById('m-name').textContent = first + ' ' + last;
-    document.getElementById('m-plan').textContent = gift ? 'Gift · ' + quote(plan).name : plan.dataset.name + ' plan';
+    document.getElementById('m-plan').textContent = gift ? 'Gift · ' + quote(plan).name : quote(plan).name + ' plan';
     document.getElementById('confirm-text').textContent = 'Thanks, ' + first + '! Your demo ' +
       (gift ? 'gift for ' + recipient.value.trim() : 'reservation') + ' starts with New Orleans. ' +
       quote(plan).billing + '. Due today $0.';

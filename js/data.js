@@ -1,6 +1,9 @@
 // Shared search index and box catalogs. Product IDs also identify maker stories.
 window.MARLOWBY = {
   "index": [
+    {"t":"What’s in the $39 box?","u":"plans.html#receipts","k":"Page","x":"New Orleans retail value savings receipt maker payments costs shipping community fund budget"},
+    {"t":"Sourcing and community giving","u":"about.html#sourcing","k":"Page","x":"Independent shops local production materials selection wholesale payment neighborhood grants"},
+    {"t":"Damaged or missing items","u":"plans.html#faq-replace","k":"FAQ","x":"Returns replacement refund missing damaged package policy"},
     {
       "t": "Home",
       "u": "index.html",
@@ -236,19 +239,19 @@ window.MARLOWBY = {
       "x": "Texas wildflower honey. Raw honey from hives set among bluebonnets and wild sage. Pantry. Austin, TX."
     },
     {
-      "t": "Monthly plan",
+      "t": "Day Trip · Monthly plan (City stamp)",
       "u": "subscribe.html?plan=monthly",
       "k": "Plan",
-      "x": "$39 per box, $39 billed every month. Try Marlowby with no commitment. Skip a month whenever you like. Cancel anytime"
+      "x": "$39 per box, $39 billed every month. Try Marlowby with no commitment. Skip by the 25th for next month. Cancel anytime"
     },
     {
-      "t": "3-Month plan",
+      "t": "Rail Pass · 3-Month plan (Three skyline tickets)",
       "u": "subscribe.html?plan=quarterly",
       "k": "Plan",
       "x": "$36 per box, $108 billed every 3 months. Three cities, one payment. Save $9 every 3 months. Skipped months extend your plan"
     },
     {
-      "t": "12-Month plan",
+      "t": "Grand Tour · 12-Month plan (Travel journal)",
       "u": "subscribe.html?plan=annual",
       "k": "Plan",
       "x": "$32 per box, $384 billed once a year. Twelve cities, coast to coast. Save $84 a year. Skipped months extend your plan"
@@ -405,6 +408,7 @@ window.MARLOWBY = {
       "products": [
         {
           "id": "chicory-coffee-blend",
+          "retail": 10,
           "name": "Chicory coffee blend",
           "maker": "Mid-City Chicory Co.",
           "profile": true,
@@ -418,6 +422,7 @@ window.MARLOWBY = {
         },
         {
           "id": "pecan-pralines",
+          "retail": 6,
           "name": "Pecan pralines",
           "maker": "Tante Rose Pralines",
           "profile": true,
@@ -431,6 +436,7 @@ window.MARLOWBY = {
         },
         {
           "id": "creole-seasoning",
+          "retail": 5,
           "name": "Creole seasoning",
           "maker": "Seventh Ward Spice Shop",
           "profile": true,
@@ -444,6 +450,7 @@ window.MARLOWBY = {
         },
         {
           "id": "louisiana-pepper-sauce",
+          "retail": 7,
           "name": "Louisiana pepper sauce",
           "maker": "Two Pepper Kitchen",
           "profile": true,
@@ -457,6 +464,7 @@ window.MARLOWBY = {
         },
         {
           "id": "sweet-olive-soy-candle",
+          "retail": 12,
           "name": "Sweet olive soy candle",
           "maker": "Sweet Olive Candle Studio",
           "profile": true,
@@ -470,6 +478,7 @@ window.MARLOWBY = {
         },
         {
           "id": "letterpress-city-print",
+          "retail": 10,
           "name": "Letterpress city print",
           "maker": "Marigny Letterpress",
           "profile": true,
